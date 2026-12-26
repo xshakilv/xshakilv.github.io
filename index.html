@@ -1,0 +1,1140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Shakil B2B — a B2B digital services studio by Shakil Ahmed: graphics design, app development, WordPress theme customization with custom code, Facebook Ads planning, campaign planning, and Adobe Stock photo & video publishing.">
+<link rel="icon" href="data:,">
+<title>Shakil B2B — Digital Services Studio by Shakil Ahmed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b1a; --bg2:#0b1124; --panel:#10172e; --panel2:#141d3a;
+    --ink:#f4f6ff; --muted:#a7b0cc; --line:rgba(150,165,220,.16);
+    --violet:#8b5cf6; --magenta:#ec4899; --orange:#f97316;
+    --grad:linear-gradient(92deg,#8b5cf6,#ec4899 52%,#f97316);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Figtree",system-ui,sans-serif;font-weight:400;line-height:1.65;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(760px 460px at 92% -6%, rgba(236,72,153,.16), transparent 65%),
+      radial-gradient(680px 440px at -10% 22%, rgba(99,102,241,.18), transparent 65%),
+      radial-gradient(620px 420px at 108% 62%, rgba(249,115,22,.10), transparent 65%),
+      radial-gradient(560px 400px at -8% 88%, rgba(6,182,212,.10), transparent 65%)}
+  button,input{min-height:2.75rem;font:inherit}
+  a{color:#f0a6c8}
+  img,svg{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative;z-index:1}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.12}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ============ sticky header / menu bar ============ */
+  .site-header{position:sticky;top:0;z-index:60;
+    background:rgba(8,12,28,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line)}
+  .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);opacity:.85}
+  .header-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+  .logo-mark{width:44px;height:44px;border-radius:13px;background:var(--grad);
+    display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;font-size:19px;color:#fff;letter-spacing:.02em;
+    box-shadow:0 8px 22px rgba(236,72,153,.35)}
+  .logo-name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:21px;letter-spacing:.01em;line-height:1.1}
+  .logo-name span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .logo-sub{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;
+    font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .main-nav{display:flex;gap:2px;margin-left:auto;align-items:center}
+  .main-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;
+    padding:9px 14px;border-radius:999px;transition:color .2s,background .2s}
+  .main-nav a:hover{color:#fff;background:rgba(139,92,246,.16)}
+  .main-nav a.shop-link{color:#ffb37a}
+  .main-nav a.shop-link:hover{background:rgba(249,115,22,.16);color:#ffd2ab}
+  .header-cta{margin-left:8px;background:var(--grad);color:#fff!important;
+    box-shadow:0 8px 20px rgba(236,72,153,.32)}
+  .header-cta:hover{filter:brightness(1.1)}
+  .burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:13px;
+    border:1px solid var(--line);background:var(--panel);cursor:pointer;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px}
+  .burger span{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);
+    transition:transform .25s,opacity .25s}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ============ hero ============ */
+  .hero{position:relative;padding:74px 0 0;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(700px 420px at 85% 0%, rgba(236,72,153,.22), transparent 62%),
+      radial-gradient(620px 420px at 0% 30%, rgba(99,102,241,.24), transparent 62%),
+      linear-gradient(rgba(150,165,220,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(150,165,220,.05) 1px, transparent 1px);
+    background-size:auto,auto,54px 54px,54px 54px}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;
+    border:1px solid rgba(236,72,153,.45);background:rgba(236,72,153,.10);
+    font-size:13.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#f9c3da}
+  .badge i{width:8px;height:8px;border-radius:50%;background:var(--grad);flex:none}
+  .hero h1{margin:22px 0 6px;font-size:clamp(54px,9.5vw,104px);font-weight:800;letter-spacing:-.01em}
+  .hero .studio-line{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+    font-size:clamp(20px,3.6vw,29px);color:#cfd7f5}
+  .roles{display:flex;flex-wrap:wrap;gap:9px;margin:28px 0 0;padding:0;list-style:none}
+  .roles li{padding:7px 15px;border-radius:999px;font-size:14px;font-weight:600;
+    border:1px solid var(--line);background:rgba(20,29,58,.75);color:#dbe2fb}
+  .roles li:nth-child(1){border-color:rgba(236,72,153,.55);color:#fbc2da}
+  .roles li:nth-child(2){border-color:rgba(6,182,212,.55);color:#a5ecfb}
+  .roles li:nth-child(3){border-color:rgba(139,92,246,.6);color:#d9c8ff}
+  .roles li:nth-child(4){border-color:rgba(59,130,246,.6);color:#bfd9ff}
+  .roles li:nth-child(5){border-color:rgba(16,185,129,.55);color:#a9ecd4}
+  .roles li:nth-child(6){border-color:rgba(245,158,11,.6);color:#ffe1a8}
+  .hero p.lede{margin:24px 0 0;max-width:600px;color:var(--muted);font-size:17.5px}
+  .hero p.lede b{color:var(--ink);font-weight:600}
+  .hero-actions{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 28px;border-radius:999px;text-decoration:none;font-weight:700;
+    font-size:15.5px;cursor:pointer;border:1px solid transparent;transition:transform .18s,filter .18s,border-color .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 28px rgba(236,72,153,.35)}
+  .btn-grad:hover{filter:brightness(1.1)}
+  .btn-shop{background:linear-gradient(92deg,#f59e0b,#f97316);color:#fff;
+    box-shadow:0 12px 28px rgba(249,115,22,.32)}
+  .btn-shop:hover{filter:brightness(1.08)}
+  .btn-ghost{border-color:rgba(167,176,204,.45);color:var(--ink);background:rgba(20,29,58,.5)}
+  .btn-ghost:hover{border-color:#f0a6c8}
+
+  /* hero identity card */
+  .id-card{position:relative;border-radius:28px;padding:30px;overflow:hidden;
+    background:linear-gradient(160deg,rgba(139,92,246,.20),rgba(16,23,46,.92) 45%,rgba(236,72,153,.14));
+    border:1px solid rgba(180,160,255,.28);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .id-card::before{content:"B2B";position:absolute;right:-8px;top:-34px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:150px;
+    color:transparent;-webkit-text-stroke:1px rgba(236,72,153,.22);pointer-events:none}
+  .id-top{display:flex;align-items:center;gap:18px;position:relative}
+  .avatar{width:86px;height:86px;flex:none;border-radius:24px;background:var(--grad);
+    display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;font-size:32px;color:#fff;box-shadow:0 16px 34px rgba(236,72,153,.4)}
+  .id-top h2{margin:0;font-size:29px;font-weight:700}
+  .id-top p{margin:3px 0 0;color:var(--muted);font-size:14.5px}
+  .id-domain{margin-top:22px;position:relative;display:flex;align-items:center;gap:10px;
+    padding:13px 16px;border-radius:14px;background:rgba(7,11,26,.65);
+    border:1px solid var(--line);font-family:"IBM Plex Mono",monospace;
+    font-size:14.5px;color:#a5ecfb;word-break:break-all}
+  .id-domain i{width:9px;height:9px;border-radius:50%;background:#34d399;flex:none;
+    box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .id-services{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;position:relative}
+  .id-services a{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;
+    background:rgba(20,29,58,.72);border:1px solid var(--line);color:#dbe2fb;
+    text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,transform .2s}
+  .id-services a:hover{transform:translateY(-2px)}
+  .id-services .dot{width:10px;height:10px;border-radius:3px;flex:none}
+  .id-note{position:relative;margin:18px 0 0;color:var(--muted);font-size:14.5px}
+  .id-note b{color:var(--ink)}
+
+  /* stats strip */
+  .stats{position:relative;margin-top:62px;display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    background:rgba(16,23,46,.72)}
+  .stat{padding:24px 18px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:none}
+  .stat .v{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:34px;line-height:1}
+  .stat .k{margin-top:7px;color:var(--muted);font-size:13.5px;font-weight:600;
+    letter-spacing:.05em;text-transform:uppercase}
+  .stat:nth-child(1) .v{color:#f472b6}.stat:nth-child(2) .v{color:#22d3ee}
+  .stat:nth-child(3) .v{color:#a78bfa}.stat:nth-child(4) .v{color:#fbbf24}
+
+  /* marquee */
+  .marquee{margin-top:54px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    overflow:hidden;padding:15px 0;background:rgba(11,17,36,.6)}
+  .marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px;
+    letter-spacing:.08em;text-transform:uppercase;color:#8d99c2;white-space:nowrap}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ============ sections ============ */
+  section{padding:78px 0 10px;scroll-margin-top:86px}
+  .kicker{display:inline-block;padding:5px 14px;border-radius:999px;font-size:12.5px;
+    font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--line);background:var(--panel);color:#c9b8ff}
+  h2.sec-title{font-size:clamp(34px,6vw,52px);font-weight:800;margin:16px 0 10px}
+  .sec-sub{color:var(--muted);margin:0 0 38px;max-width:720px;font-size:17px}
+
+  /* services overview */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .svc-card{--a:#ec4899;--b:#f97316;position:relative;border-radius:var(--radius);
+    padding:28px 26px;text-decoration:none;color:var(--ink);overflow:hidden;
+    background:linear-gradient(165deg,color-mix(in srgb,var(--a) 16%,#10172e),#0d1429 62%);
+    border:1px solid color-mix(in srgb,var(--a) 42%,transparent);
+    transition:transform .22s,box-shadow .22s}
+  .svc-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(0,0,0,.42)}
+  .svc-card::after{content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;
+    border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 42%,transparent),transparent 70%)}
+  .svc-icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--a),var(--b));color:#fff;
+    box-shadow:0 12px 26px color-mix(in srgb,var(--a) 45%,transparent)}
+  .svc-icon svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;
+    stroke-linecap:round;stroke-linejoin:round}
+  .svc-card h3{margin:18px 0 8px;font-size:22px;font-weight:700;position:relative;z-index:1}
+  .svc-card p{margin:0;color:var(--muted);font-size:15px;position:relative;z-index:1}
+  .svc-card .go{display:inline-block;margin-top:16px;font-weight:700;font-size:14.5px;
+    color:color-mix(in srgb,var(--a) 62%,#fff);position:relative;z-index:1}
+  .svc-num{position:absolute;right:22px;bottom:12px;font-family:"Bricolage Grotesque",sans-serif;
+    font-weight:800;font-size:52px;color:transparent;
+    -webkit-text-stroke:1px color-mix(in srgb,var(--a) 45%,transparent)}
+
+  /* ============ detailed skill sections ============ */
+  .skill{--a:#ec4899;--b:#f97316;position:relative;margin-top:34px;border-radius:30px;
+    padding:46px;overflow:hidden;scroll-margin-top:92px;
+    background:linear-gradient(155deg,color-mix(in srgb,var(--a) 13%,#0d1429),#0a1022 58%);
+    border:1px solid color-mix(in srgb,var(--a) 38%,transparent)}
+  .skill::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--a),var(--b))}
+  .skill::after{content:attr(data-num);position:absolute;right:18px;top:-28px;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:170px;line-height:1;
+    color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--a) 30%,transparent);
+    pointer-events:none}
+  .skill-head{position:relative;z-index:1;display:flex;gap:22px;align-items:flex-start;max-width:860px}
+  .skill-icon{width:72px;height:72px;flex:none;border-radius:20px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--a),var(--b));color:#fff;
+    box-shadow:0 16px 34px color-mix(in srgb,var(--a) 45%,transparent)}
+  .skill-icon svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .skill .tag-line{margin:0;font-family:"IBM Plex Mono",monospace;font-size:13px;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:color-mix(in srgb,var(--a) 60%,#fff)}
+  .skill h3{margin:6px 0 0;font-size:clamp(30px,5.4vw,44px);font-weight:800}
+  .skill .intro{position:relative;z-index:1;margin:22px 0 0;max-width:840px;
+    color:#c6cdea;font-size:17px}
+  .skill .intro b{color:#fff;font-weight:600}
+  .skill-cols{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;
+    gap:34px;margin-top:34px}
+  .skill h4{margin:0 0 16px;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;
+    font-weight:700;display:flex;align-items:center;gap:10px}
+  .skill h4::after{content:"";flex:1;height:1px;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--a) 55%,transparent),transparent)}
+  .offers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .offers li{padding:14px 16px;border-radius:15px;background:rgba(20,29,58,.62);
+    border:1px solid var(--line);color:var(--muted);font-size:14.5px;line-height:1.55}
+  .offers li b{display:block;color:var(--ink);font-weight:700;font-size:15px;margin-bottom:2px}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{position:relative;padding:0 0 18px 52px;color:var(--muted);font-size:15px}
+  .steps li::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;color:#fff;
+    background:linear-gradient(135deg,var(--a),var(--b))}
+  .steps li::after{content:"";position:absolute;left:16px;top:40px;bottom:2px;width:2px;
+    background:color-mix(in srgb,var(--a) 32%,transparent)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li:last-child::after{display:none}
+  .steps li b{color:var(--ink);font-weight:700}
+  .skill-foot{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;
+    gap:24px;align-items:end;margin-top:34px;padding-top:26px;
+    border-top:1px dashed color-mix(in srgb,var(--a) 35%,transparent)}
+  .deliverables{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+  .deliverables b{color:var(--ink);font-weight:700}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600;
+    border:1px solid color-mix(in srgb,var(--a) 50%,transparent);
+    color:color-mix(in srgb,var(--a) 55%,#fff);
+    background:color-mix(in srgb,var(--a) 12%,transparent)}
+  .skill-cta{background:linear-gradient(92deg,var(--a),var(--b));color:#fff;
+    box-shadow:0 12px 26px color-mix(in srgb,var(--a) 40%,transparent);white-space:nowrap}
+  .skill-cta:hover{filter:brightness(1.1)}
+
+  /* ============ shop ============ */
+  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .product{--a:#ec4899;--b:#f97316;border-radius:26px;overflow:hidden;display:flex;
+    flex-direction:column;background:var(--panel);
+    border:1px solid color-mix(in srgb,var(--a) 40%,transparent);
+    transition:transform .22s,box-shadow .22s}
+  .product:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(0,0,0,.45)}
+  .product-visual{position:relative;height:158px;display:grid;place-items:center;color:#fff;
+    background:linear-gradient(135deg,var(--a),var(--b));overflow:hidden}
+  .product-visual::before{content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(180px 120px at 88% 0%, rgba(255,255,255,.35), transparent 65%),
+      linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+    background-size:auto,34px 34px,34px 34px}
+  .product-visual svg{width:66px;height:66px;fill:none;stroke:#fff;stroke-width:1.5;
+    stroke-linecap:round;stroke-linejoin:round;position:relative;
+    filter:drop-shadow(0 10px 18px rgba(0,0,0,.3))}
+  .product-badge{position:absolute;left:16px;top:16px;z-index:1;padding:4px 12px;
+    border-radius:999px;background:rgba(7,11,26,.55);color:#fff;font-size:12px;
+    font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .product-body{padding:24px;display:flex;flex-direction:column;flex:1}
+  .product h3{margin:0 0 8px;font-size:21.5px;font-weight:700}
+  .product p{margin:0;color:var(--muted);font-size:14.5px}
+  .product ul{list-style:none;margin:16px 0 0;padding:0;color:#c6cdea;font-size:14px}
+  .product ul li{position:relative;padding:3px 0 3px 24px}
+  .product ul li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;
+    border-radius:2px;transform:rotate(45deg);
+    background:linear-gradient(135deg,var(--a),var(--b))}
+  .product-foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;
+    justify-content:space-between;gap:14px}
+  .price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:19px;
+    color:color-mix(in srgb,var(--a) 55%,#fff);line-height:1.15}
+  .price small{display:block;font-family:"Figtree",sans-serif;font-weight:500;
+    font-size:12px;color:var(--muted)}
+  .order-btn{background:linear-gradient(92deg,var(--a),var(--b));color:#fff;
+    padding:11px 22px;font-size:14.5px;white-space:nowrap}
+  .order-btn:hover{filter:brightness(1.1)}
+  .shop-note{margin-top:22px;padding:18px 22px;border-radius:18px;color:var(--muted);
+    background:rgba(249,115,22,.08);border:1px dashed rgba(249,115,22,.5);font-size:15px}
+  .shop-note b{color:#ffd2ab}
+
+  /* ============ about / policy / contact ============ */
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+  .about-grid p{font-size:17px;color:#c6cdea;margin:0 0 16px}
+  .about-grid p b{color:#fff}
+  .about-card{border-radius:26px;padding:28px;position:relative;overflow:hidden;
+    background:linear-gradient(160deg,rgba(99,102,241,.22),rgba(16,23,46,.94) 55%,rgba(249,115,22,.13));
+    border:1px solid rgba(150,165,220,.3)}
+  .about-card h3{margin:0 0 18px;font-size:22px;font-weight:700}
+  .about-card dl{margin:0;display:grid;gap:14px}
+  .about-card .row{display:flex;justify-content:space-between;gap:18px;
+    padding-bottom:13px;border-bottom:1px solid var(--line);font-size:15px}
+  .about-card .row:last-child{border-bottom:none;padding-bottom:0}
+  .about-card dt{color:var(--muted)}
+  .about-card dd{margin:0;font-weight:700;text-align:right}
+
+  .policy{border-radius:30px;padding:42px;position:relative;overflow:hidden;
+    background:linear-gradient(155deg,rgba(139,92,246,.14),#0d1429 55%);
+    border:1px solid rgba(167,139,250,.35)}
+  .policy::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+  .policy h2{font-size:clamp(28px,5vw,40px);font-weight:800;margin:0 0 6px}
+  .policy .updated{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin:0 0 28px}
+  .policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 42px}
+  .policy h3{margin:0 0 7px;font-size:18px;font-weight:700}
+  .policy h3 .pn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;
+    margin-right:9px;font-size:13px;color:#fff;background:var(--grad);vertical-align:-6px}
+  .policy p{margin:0;color:var(--muted);font-size:15px}
+  .policy p b{color:var(--ink);font-weight:600}
+  .policy .full{grid-column:1/-1;border-top:1px solid var(--line);padding-top:22px}
+
+  .contact-card{border-radius:28px;padding:36px;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,rgba(236,72,153,.16),rgba(16,23,46,.95) 52%,rgba(249,115,22,.14));
+    border:1px solid rgba(236,72,153,.38);
+    display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+  .contact-card h3{margin:0 0 6px;font-size:26px;font-weight:800}
+  .contact-card p{margin:0;color:var(--muted);max-width:520px}
+  .mail-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+  .mail{font-family:"IBM Plex Mono",monospace;font-size:clamp(14px,4vw,17px);
+    padding:12px 18px;border-radius:14px;background:rgba(7,11,26,.65);
+    border:1px solid var(--line);color:#a5ecfb;word-break:break-all}
+  .copy-btn{background:var(--grad);color:#fff;border:none;border-radius:999px;
+    padding:12px 24px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(236,72,153,.32)}
+  .copy-btn:hover{filter:brightness(1.1)}
+  .copy-btn:active{transform:scale(.98)}
+
+  /* ============ publish panel ============ */
+  .publish{margin:64px 0 8px;border-radius:28px;padding:36px;
+    background:linear-gradient(155deg,rgba(6,182,212,.13),#0d1429 58%);
+    border:1.5px dashed rgba(34,211,238,.55)}
+  .publish h2{font-size:clamp(25px,5vw,34px);font-weight:800;margin:0 0 8px}
+  .publish .sub{color:var(--muted);margin:0;max-width:760px}
+  .publish .sub b{color:#a5ecfb}
+  .publish code{font-family:"IBM Plex Mono",monospace;font-size:13.5px;
+    background:rgba(6,182,212,.16);padding:1px 8px;border-radius:6px;color:#a5ecfb;word-break:break-all}
+  .gh-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+  .gh-form label{font-weight:700;font-size:15px}
+  .gh-form input{flex:1 1 240px;padding:12px 17px;border-radius:14px;
+    border:1px solid var(--line);background:rgba(7,11,26,.7);color:var(--ink);font-size:16px}
+  .gh-form input:focus{outline:2px solid #22d3ee;outline-offset:1px}
+  .domain-preview{margin-top:16px;padding:17px 19px;border-radius:16px;
+    background:rgba(7,11,26,.65);border:1px solid rgba(34,211,238,.35);display:none}
+  .domain-preview.show{display:block}
+  .domain-preview .d{font-family:"IBM Plex Mono",monospace;font-size:clamp(15px,4.4vw,20px);
+    color:#67e8f9;word-break:break-all}
+  .domain-preview p{margin:7px 0 0;color:var(--muted);font-size:14.5px}
+  .publish ol{margin:22px 0 0;padding-left:22px;color:var(--muted)}
+  .publish ol li{margin:9px 0}
+  .publish ol b{color:var(--ink);font-weight:700}
+  .dl-btn{margin-top:24px;background:linear-gradient(92deg,#06b6d4,#3b82f6);color:#fff;
+    border:none;border-radius:999px;padding:13px 27px;font-weight:700;cursor:pointer;
+    font-size:15.5px;box-shadow:0 12px 26px rgba(6,182,212,.3)}
+  .dl-btn:hover{filter:brightness(1.1)}
+  .note{color:var(--muted);font-size:14.5px;margin-top:13px}
+
+  footer{margin-top:78px;border-top:1px solid var(--line);position:relative;
+    background:rgba(8,12,28,.7);padding:48px 0 40px}
+  footer::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--grad)}
+  .footer-grid{display:flex;flex-wrap:wrap;gap:30px;justify-content:space-between;align-items:flex-start}
+  .footer-brand p{margin:12px 0 0;color:var(--muted);font-size:14.5px;max-width:340px}
+  footer nav{display:flex;flex-direction:column;gap:4px}
+  footer nav b{font-family:"Bricolage Grotesque",sans-serif;font-size:15px;margin-bottom:6px;
+    letter-spacing:.06em;text-transform:uppercase;color:#c9b8ff}
+  footer nav a{color:var(--muted);text-decoration:none;padding:4px 0;font-size:15px}
+  footer nav a:hover{color:#f9c3da}
+  .copyright{margin-top:38px;padding-top:22px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+  .reveal{transform:translateY(26px);transition:transform .7s ease}
+  .reveal.in{transform:none}
+
+  @media (max-width:1020px){
+    .svc-grid,.shop-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{grid-template-columns:1fr;gap:42px}
+    .id-card{max-width:640px}
+  }
+  @media (max-width:860px){
+    .burger{display:flex}
+    .main-nav{display:none;position:absolute;left:14px;right:14px;top:calc(100% + 10px);
+      flex-direction:column;align-items:stretch;gap:4px;padding:14px;
+      border-radius:20px;background:rgba(11,17,36,.98);border:1px solid var(--line);
+      box-shadow:0 30px 60px rgba(0,0,0,.55)}
+    .main-nav.open{display:flex;animation:menuIn .22s ease}
+    @keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    .main-nav a{padding:13px 16px;font-size:16px;border-radius:13px}
+    .header-cta{margin:6px 0 0;text-align:center}
+    .skill-cols,.about-grid{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:none}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    section{padding:58px 0 6px}
+    .hero{padding-top:48px}
+    .svc-grid,.shop-grid,.offers,.policy-grid,.id-services{grid-template-columns:1fr}
+    .skill{padding:32px 22px;border-radius:24px}
+    .skill-head{flex-direction:column;gap:16px}
+    .skill-foot{grid-template-columns:1fr;align-items:start}
+    .skill-cta{width:100%}
+    .policy,.publish,.contact-card{padding:28px 22px}
+    .hero-actions .btn{flex:1 1 100%}
+    .product-foot{flex-wrap:wrap}
+    .order-btn{flex:1}
+    .logo-sub{display:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .marquee-track{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .btn,.svc-card,.product{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="#home" aria-label="Shakil B2B — home">
+      <span class="logo-mark" aria-hidden="true">SB</span>
+      <span>
+        <span class="logo-name">Shakil <span>B2B</span></span>
+        <span class="logo-sub">xshakilv.github.io</span>
+      </span>
+    </a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Main menu">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#shop" class="shop-link">Shop</a>
+      <a href="#about">About</a>
+      <a href="#policy">Policy</a>
+      <a href="#contact" class="header-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO / HOME ================= -->
+<div class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="badge"><i aria-hidden="true"></i>B2B Digital Services Studio</span>
+        <h1>Shakil <span class="grad-text">Ahmed</span></h1>
+        <p class="studio-line">Founder of <span class="grad-text">Shakil B2B</span> — design, development, advertising &amp; stock media under one roof.</p>
+        <ul class="roles">
+          <li>Graphics Designer</li>
+          <li>App Developer</li>
+          <li>WordPress Designer</li>
+          <li>Facebook Ads Planner</li>
+          <li>Ads Campaign Planner</li>
+          <li>Adobe Stock Photo &amp; Video Publisher</li>
+        </ul>
+        <p class="lede">Businesses don't need six different freelancers for one project. At <b>Shakil B2B</b> you get the full chain from one accountable person — <b>brand design, a custom-coded website or app, a planned Facebook advertising campaign, and premium stock visuals</b> to power it all.</p>
+        <div class="hero-actions">
+          <a class="btn btn-grad" href="#services">View Services</a>
+          <a class="btn btn-shop" href="#shop">Visit Shop</a>
+          <a class="btn btn-ghost" href="#contact">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="id-card">
+        <div class="id-top">
+          <div class="avatar" aria-hidden="true">SA</div>
+          <div>
+            <h2>Shakil Ahmed</h2>
+            <p>Digital creator &amp; B2B service provider</p>
+          </div>
+        </div>
+        <div class="id-domain"><i aria-hidden="true"></i>xshakilv.github.io</div>
+        <div class="id-services">
+          <a href="#graphics-design"><span class="dot" style="background:#ec4899"></span>Graphics Design</a>
+          <a href="#app-development"><span class="dot" style="background:#06b6d4"></span>App Development</a>
+          <a href="#wordpress-design"><span class="dot" style="background:#8b5cf6"></span>WordPress Design</a>
+          <a href="#facebook-ads-planning"><span class="dot" style="background:#3b82f6"></span>Facebook Ads Planning</a>
+          <a href="#facebook-campaign-planning"><span class="dot" style="background:#10b981"></span>Campaign Planning</a>
+          <a href="#stock-publishing"><span class="dot" style="background:#f59e0b"></span>Stock Photo &amp; Video</a>
+        </div>
+        <p class="id-note">One studio, six crafts, <b>one standard: clean, premium, business-ready work</b> — delivered with clear communication from first message to final file.</p>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Studio at a glance">
+      <div class="stat"><div class="v">06</div><div class="k">Specialist Services</div></div>
+      <div class="stat"><div class="v">04</div><div class="k">Platforms I Work On</div></div>
+      <div class="stat"><div class="v">01</div><div class="k">Point of Contact</div></div>
+      <div class="stat"><div class="v">B2B</div><div class="k">Built for Business</div></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span><b style="color:#f472b6">Graphics Design</b></span><span>·</span>
+      <span><b style="color:#22d3ee">App Development</b></span><span>·</span>
+      <span><b style="color:#a78bfa">WordPress Custom Code</b></span><span>·</span>
+      <span><b style="color:#60a5fa">Facebook Ads Planning</b></span><span>·</span>
+      <span><b style="color:#34d399">Campaign Planning</b></span><span>·</span>
+      <span><b style="color:#fbbf24">Adobe Stock Photo &amp; Video</b></span><span>·</span>
+      <span><b style="color:#f472b6">Graphics Design</b></span><span>·</span>
+      <span><b style="color:#22d3ee">App Development</b></span><span>·</span>
+      <span><b style="color:#a78bfa">WordPress Custom Code</b></span><span>·</span>
+      <span><b style="color:#60a5fa">Facebook Ads Planning</b></span><span>·</span>
+      <span><b style="color:#34d399">Campaign Planning</b></span><span>·</span>
+      <span><b style="color:#fbbf24">Adobe Stock Photo &amp; Video</b></span><span>·</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SERVICES OVERVIEW ================= -->
+<section id="services">
+  <div class="wrap">
+    <span class="kicker">What I Do</span>
+    <h2 class="sec-title">Six services, <span class="grad-text">one studio</span></h2>
+    <p class="sec-sub">Every service below stands on its own — order just one, or combine them into a complete project: brand identity, website or app, advertising plan, campaign launch, and the stock visuals that tie it together. Tap any card to read the full details.</p>
+
+    <div class="svc-grid">
+      <a class="svc-card reveal" href="#graphics-design" style="--a:#ec4899;--b:#f97316">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M34 6l8 8L20 36l-10 3 3-10L34 6z"/><path d="M29 11l8 8"/></svg></div>
+        <h3>Graphics Design</h3>
+        <p>Logos, brand identity, social media design and ad creatives in a clean, minimal, premium style.</p>
+        <span class="go">Explore service →</span><span class="svc-num" aria-hidden="true">01</span>
+      </a>
+      <a class="svc-card reveal" href="#app-development" style="--a:#06b6d4;--b:#3b82f6">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 38h6"/></svg></div>
+        <h3>App Development</h3>
+        <p>Android apps with simple, polished interfaces — designed, built and published on Google Play.</p>
+        <span class="go">Explore service →</span><span class="svc-num" aria-hidden="true">02</span>
+      </a>
+      <a class="svc-card reveal" href="#wordpress-design" style="--a:#8b5cf6;--b:#6366f1">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M10 16l5 17 4.5-13L24 33l4.5-13L33 33l5-17"/></svg></div>
+        <h3>WordPress Design</h3>
+        <p>Full theme customization with custom code — layouts and features beyond what any theme offers.</p>
+        <span class="go">Explore service →</span><span class="svc-num" aria-hidden="true">03</span>
+      </a>
+      <a class="svc-card reveal" href="#facebook-ads-planning" style="--a:#2563eb;--b:#06b6d4">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Facebook Ads Planning</h3>
+        <p>Audience, budget and creative planned before a single taka or dollar is spent on ads.</p>
+        <span class="go">Explore service →</span><span class="svc-num" aria-hidden="true">04</span>
+      </a>
+      <a class="svc-card reveal" href="#facebook-campaign-planning" style="--a:#10b981;--b:#84cc16">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V22M19 40V12M30 40V26M41 40V8"/><path d="M5 40h38"/></svg></div>
+        <h3>Ads Campaign Planning</h3>
+        <p>Complete campaign structure — funnel, testing, optimization and scaling, stage by stage.</p>
+        <span class="go">Explore service →</span><span class="svc-num" aria-hidden="true">05</span>
+      </a>
+      <a class="svc-card reveal" href="#stock-publishing" style="--a:#f59e0b;--b:#ef4444">
+        <div class="svc-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="13" width="36" height="26" rx="3"/><circle cx="24" cy="26" r="7"/><path d="M17 13l3-5h8l3 5"/></svg></div>
+        <h3>Stock Photo &amp; Video</h3>
+        <p>Premium business and corporate imagery published on Adobe Stock for commercial licensing.</p>
+        <span class="go">Explore service →</span><span class="svc-num" aria-hidden="true">06</span>
+      </a>
+    </div>
+
+    <!-- ============ 01 GRAPHICS DESIGN ============ -->
+    <article class="skill reveal" id="graphics-design" data-num="01" style="--a:#ec4899;--b:#f97316">
+      <div class="skill-head">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M34 6l8 8L20 36l-10 3 3-10L34 6z"/><path d="M29 11l8 8"/></svg></div>
+        <div>
+          <p class="tag-line">Service 01 · Visual Identity</p>
+          <h3>Graphics Designer</h3>
+        </div>
+      </div>
+      <p class="intro">Your brand is judged in the first three seconds — before a customer reads a single word. I design graphics that win those three seconds: <b>clean, minimal and premium</b>, with strong typography, balanced color and zero clutter. Whether you need a complete identity for a new business or a steady stream of social media and advertising design, every file is made to look trustworthy at first glance and stay memorable after it.</p>
+      <div class="skill-cols">
+        <div>
+          <h4>What I Offer</h4>
+          <ul class="offers">
+            <li><b>Logo &amp; Brand Identity</b>Primary logo, variations, color palette and typography direction for a consistent brand.</li>
+            <li><b>Social Media Design</b>Posts, covers, banners and story templates sized correctly for every platform.</li>
+            <li><b>Advertising Creatives</b>Scroll-stopping ad visuals designed to match your campaign message and audience.</li>
+            <li><b>Thumbnails &amp; Posters</b>Bold, readable designs for video thumbnails, events and promotions.</li>
+            <li><b>Business Cards &amp; Print</b>Print-ready files with correct margins, bleed and color settings.</li>
+            <li><b>Photo Retouching</b>Clean-up, color correction and enhancement that keeps photos looking real.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How I Work</h4>
+          <ol class="steps">
+            <li><b>Brief &amp; research</b> — your business, audience and competitors, so the design fits your market.</li>
+            <li><b>Concepts</b> — first directions presented clearly, with the thinking behind each one.</li>
+            <li><b>Refinement</b> — your chosen concept polished through feedback rounds until it feels right.</li>
+            <li><b>Final delivery</b> — organized files in every format you need, ready to use anywhere.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="skill-foot">
+        <div>
+          <p class="deliverables"><b>Deliverables:</b> source files plus ready-to-use exports (PNG, JPG, PDF and vector where applicable), brand color codes, and usage notes so your team can apply the design consistently.</p>
+          <div class="tags"><span class="tag">Brand Identity</span><span class="tag">Logo Design</span><span class="tag">Social Media</span><span class="tag">Ad Creatives</span><span class="tag">Print Design</span></div>
+        </div>
+        <a class="btn skill-cta" href="#shop">Order Design →</a>
+      </div>
+    </article>
+
+    <!-- ============ 02 APP DEVELOPMENT ============ -->
+    <article class="skill reveal" id="app-development" data-num="02" style="--a:#06b6d4;--b:#3b82f6">
+      <div class="skill-head">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 38h6"/></svg></div>
+        <div>
+          <p class="tag-line">Service 02 · Android &amp; Google Play</p>
+          <h3>App Developer</h3>
+        </div>
+      </div>
+      <p class="intro">A good app does one job beautifully — fast, simple and impossible to get lost in. I build <b>practical Android apps</b> and publish them on Google Play under the developer name <b>Shakil_Ahmed</b>, handling everything from the first screen design to the store listing. If your business needs an app, or your existing app needs a cleaner interface and a professional Play Store presence, this service covers the full journey.</p>
+      <div class="skill-cols">
+        <div>
+          <h4>What I Offer</h4>
+          <ul class="offers">
+            <li><b>Android App Development</b>Utility and business apps built around one clear, useful purpose.</li>
+            <li><b>Clean UI Design</b>Simple screens, readable type and navigation users understand instantly.</li>
+            <li><b>Google Play Publishing</b>Store listing setup, descriptions and release configuration done properly.</li>
+            <li><b>Icons &amp; Screenshots</b>Store graphics that make your app look credible next to competitors.</li>
+            <li><b>Updates &amp; Maintenance</b>Fixes, improvements and new versions after launch — not abandonment.</li>
+            <li><b>Policy-Compliant Release</b>Listings and content prepared to respect Google Play policies.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How I Work</h4>
+          <ol class="steps">
+            <li><b>Idea &amp; scope</b> — we define exactly what the app must do, and what it should not.</li>
+            <li><b>Design</b> — screens and flow designed first, so there are no surprises in development.</li>
+            <li><b>Build &amp; test</b> — the app is developed and checked on real screen sizes before release.</li>
+            <li><b>Publish &amp; support</b> — Play Store launch, then updates based on real user feedback.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="skill-foot">
+        <div>
+          <p class="deliverables"><b>Deliverables:</b> a published Android app (or release-ready build), store icon and screenshots, listing text, and a handover summary of accounts, versions and update steps.</p>
+          <div class="tags"><span class="tag">Android</span><span class="tag">Google Play Developer</span><span class="tag">UI Design</span><span class="tag">App Publishing</span></div>
+        </div>
+        <a class="btn skill-cta" href="#shop">Order App Service →</a>
+      </div>
+    </article>
+
+    <!-- ============ 03 WORDPRESS DESIGN ============ -->
+    <article class="skill reveal" id="wordpress-design" data-num="03" style="--a:#8b5cf6;--b:#6366f1">
+      <div class="skill-head">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M10 16l5 17 4.5-13L24 33l4.5-13L33 33l5-17"/></svg></div>
+        <div>
+          <p class="tag-line">Service 03 · Custom Code, No Limits</p>
+          <h3>WordPress Designer</h3>
+        </div>
+      </div>
+      <p class="intro">Most WordPress sites look like their theme. Mine don't. I provide <b>full theme customization using custom code</b> — editing templates, layouts, headers, footers and styles directly, so your website matches your brand instead of the theme designer's demo. When a setting or page builder can't do what your site needs, <b>I write the code that makes it happen</b>: custom sections, special layouts, tailored shop and blog pages, and fine details that make a site feel truly yours.</p>
+      <div class="skill-cols">
+        <div>
+          <h4>What I Offer</h4>
+          <ul class="offers">
+            <li><b>Full Theme Customization</b>Deep changes with custom HTML, CSS and PHP — far beyond theme settings.</li>
+            <li><b>Custom Layouts</b>Homepages, landing pages and sections designed around your content.</li>
+            <li><b>Business &amp; Portfolio Sites</b>Complete websites for companies, services and personal brands.</li>
+            <li><b>Blog &amp; Magazine Design</b>Readable article layouts, category pages and featured sections.</li>
+            <li><b>Responsive Design</b>Every page checked on mobile, tablet and desktop screen sizes.</li>
+            <li><b>Speed &amp; Structure</b>Cleaner markup and sensible structure for faster, tidier sites.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How I Work</h4>
+          <ol class="steps">
+            <li><b>Audit &amp; plan</b> — your current site or idea reviewed; goals and pages mapped out.</li>
+            <li><b>Design direction</b> — colors, typography and layout style agreed before building.</li>
+            <li><b>Custom build</b> — theme customized with code, page by page, with progress previews.</li>
+            <li><b>Launch &amp; handover</b> — final checks, then a simple guide so you can manage content yourself.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="skill-foot">
+        <div>
+          <p class="deliverables"><b>Deliverables:</b> a live, responsive WordPress website with customized theme code, your pages and menus set up, and basic guidance for editing content after handover.</p>
+          <div class="tags"><span class="tag">WordPress</span><span class="tag">Custom Code</span><span class="tag">Theme Customization</span><span class="tag">HTML · CSS · PHP</span></div>
+        </div>
+        <a class="btn skill-cta" href="#shop">Order Website →</a>
+      </div>
+    </article>
+
+    <!-- ============ 04 FACEBOOK ADS PLANNING ============ -->
+    <article class="skill reveal" id="facebook-ads-planning" data-num="04" style="--a:#2563eb;--b:#06b6d4">
+      <div class="skill-head">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5" fill="currentColor" stroke="none"/></svg></div>
+        <div>
+          <p class="tag-line">Service 04 · Strategy Before Spending</p>
+          <h3>Facebook Ads Planner</h3>
+        </div>
+      </div>
+      <p class="intro">Boosting a post and hoping is not advertising. Real results start with a plan: <b>the right audience, the right message, the right budget</b> — decided before any money is spent. As your Facebook Ads planner, I research your market and competitors, define exactly who should see your ads and why they should care, and hand you a clear plan you can launch with confidence instead of guesswork.</p>
+      <div class="skill-cols">
+        <div>
+          <h4>What I Offer</h4>
+          <ul class="offers">
+            <li><b>Audience Research</b>Who your buyers are — location, age, interests and buying behavior.</li>
+            <li><b>Targeting Plan</b>Precise audience definitions ready to build inside Ads Manager.</li>
+            <li><b>Budget Planning</b>How much to spend, where, and what results that budget should aim for.</li>
+            <li><b>Ad Copy &amp; Creative Direction</b>Headlines, primary text angles and visual direction that fit the audience.</li>
+            <li><b>Objective Selection</b>Sales, leads, traffic or engagement — the correct goal for your business.</li>
+            <li><b>Retargeting Plan</b>How to bring back visitors and interested people who didn't buy yet.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How I Work</h4>
+          <ol class="steps">
+            <li><b>Business review</b> — your product, price, margins and past advertising, if any.</li>
+            <li><b>Market &amp; competitor check</b> — what similar businesses are running and where the gap is.</li>
+            <li><b>Plan document</b> — audience, budget, copy angles and creative brief in one clear file.</li>
+            <li><b>Launch guidance</b> — step-by-step support to set the plan up correctly in Ads Manager.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="skill-foot">
+        <div>
+          <p class="deliverables"><b>Deliverables:</b> a written ads plan covering objectives, audiences, budgets, ad copy angles and creative direction — everything needed to launch without wasting your first budget on experiments.</p>
+          <div class="tags"><span class="tag">Meta Ads</span><span class="tag">Audience Targeting</span><span class="tag">Budget Strategy</span><span class="tag">Ad Copy</span></div>
+        </div>
+        <a class="btn skill-cta" href="#shop">Order Ads Plan →</a>
+      </div>
+    </article>
+
+    <!-- ============ 05 CAMPAIGN PLANNING ============ -->
+    <article class="skill reveal" id="facebook-campaign-planning" data-num="05" style="--a:#10b981;--b:#84cc16">
+      <div class="skill-head">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 40V22M19 40V12M30 40V26M41 40V8"/><path d="M5 40h38"/></svg></div>
+        <div>
+          <p class="tag-line">Service 05 · From Launch to Scale</p>
+          <h3>Facebook Ads Campaign Planner</h3>
+        </div>
+      </div>
+      <p class="intro">A plan tells you where to aim; a campaign is how you get there. I design the <b>complete campaign structure</b> — campaigns, ad sets and ads organized as a funnel from first impression to final purchase. Every stage has a job, every test has a purpose, and spending follows performance instead of hope: <b>launch, measure, optimize, then scale what works</b> and cut what doesn't.</p>
+      <div class="skill-cols">
+        <div>
+          <h4>What I Offer</h4>
+          <ul class="offers">
+            <li><b>Campaign Structure</b>Campaign, ad set and ad levels organized cleanly for control and reporting.</li>
+            <li><b>Funnel Planning</b>Awareness, consideration and conversion stages working together.</li>
+            <li><b>Launch Schedule</b>What goes live, in what order, and how long each test should run.</li>
+            <li><b>A/B Testing Plan</b>Creative, copy and audience tests that produce clear winners.</li>
+            <li><b>Performance Review</b>Reading the numbers that matter and deciding the next move.</li>
+            <li><b>Scaling Plan</b>How to grow winning ads carefully without destroying their results.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How I Work</h4>
+          <ol class="steps">
+            <li><b>Structure design</b> — the full funnel mapped before anything is switched on.</li>
+            <li><b>Controlled launch</b> — test budgets first, so learning is cheap and data is clean.</li>
+            <li><b>Optimize</b> — losers paused, winners refined, audiences and creatives improved.</li>
+            <li><b>Scale &amp; report</b> — budget increased on proven ads, with clear performance summaries.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="skill-foot">
+        <div>
+          <p class="deliverables"><b>Deliverables:</b> a complete campaign blueprint — structure, funnel stages, testing matrix, launch calendar and optimization rules — plus guidance through launch and the first optimization cycle.</p>
+          <div class="tags"><span class="tag">Campaign Structure</span><span class="tag">Funnel Strategy</span><span class="tag">A/B Testing</span><span class="tag">Optimization</span><span class="tag">Scaling</span></div>
+        </div>
+        <a class="btn skill-cta" href="#shop">Order Campaign Plan →</a>
+      </div>
+    </article>
+
+    <!-- ============ 06 STOCK PUBLISHING ============ -->
+    <article class="skill reveal" id="stock-publishing" data-num="06" style="--a:#f59e0b;--b:#ef4444">
+      <div class="skill-head">
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="13" width="36" height="26" rx="3"/><circle cx="24" cy="26" r="7"/><path d="M17 13l3-5h8l3 5"/></svg></div>
+        <div>
+          <p class="tag-line">Service 06 · Adobe Stock Contributor</p>
+          <h3>Adobe Stock Photo &amp; Video Publisher</h3>
+        </div>
+      </div>
+      <p class="intro">Businesses everywhere need visuals that look expensive, trustworthy and real. Through <b>LuxeFrame Stock Photography</b>, I publish <b>premium stock photos and videos on Adobe Stock</b> — realistic business, corporate and lifestyle imagery in a clean, minimal, luxury style. Every batch starts with market and trend research, so the content matches what buyers are actually searching for, and every file is quality-checked before submission.</p>
+      <div class="skill-cols">
+        <div>
+          <h4>What I Offer</h4>
+          <ul class="offers">
+            <li><b>Business &amp; Corporate Photos</b>Entrepreneurs, offices, meetings and professional portraits for commercial use.</li>
+            <li><b>Stock Video Publishing</b>Short, clean video clips suited to ads, websites and presentations.</li>
+            <li><b>Clean, Minimal, Luxury Style</b>A consistent premium look that stands out in search results.</li>
+            <li><b>Trend &amp; Market Research</b>Topics chosen from what is selling and trending, not random ideas.</li>
+            <li><b>Search-Optimized Metadata</b>Titles and keywords written so buyers can actually find the content.</li>
+            <li><b>Licensed &amp; Ready to Use</b>Content licensed safely through Adobe Stock for commercial projects.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>How I Work</h4>
+          <ol class="steps">
+            <li><b>Research</b> — daily trends and top-selling categories checked before creating.</li>
+            <li><b>Create</b> — unique, realistic visuals produced to a premium, download-worthy standard.</li>
+            <li><b>Quality check</b> — every file inspected closely so nothing flawed reaches submission.</li>
+            <li><b>Publish &amp; optimize</b> — uploaded to Adobe Stock with search-optimized titles and keywords.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="skill-foot">
+        <div>
+          <p class="deliverables"><b>For buyers &amp; brands:</b> license my photos and videos through Adobe Stock for websites, ads, presentations and campaigns — or contact me about custom visual content in the same premium style.</p>
+          <div class="tags"><span class="tag">Adobe Stock Contributor</span><span class="tag">LuxeFrame Stock Photography</span><span class="tag">Photo &amp; Video</span><span class="tag">Commercial Licensing</span></div>
+        </div>
+        <a class="btn skill-cta" href="#shop">License Content →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SHOP ================= -->
+<section id="shop">
+  <div class="wrap">
+    <span class="kicker" style="color:#ffd2ab;border-color:rgba(249,115,22,.45)">Shakil B2B Shop</span>
+    <h2 class="sec-title">Order a <span class="grad-text">service package</span></h2>
+    <p class="sec-sub">Pick a package and message me — every project is scoped to your business, so pricing is a <b style="color:var(--ink)">custom quote</b> based on exactly what you need. No inflated fixed prices, no paying for things you don't use.</p>
+
+    <div class="shop-grid">
+      <article class="product reveal" style="--a:#ec4899;--b:#f97316">
+        <div class="product-visual">
+          <span class="product-badge">Design</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M34 6l8 8L20 36l-10 3 3-10L34 6z"/><path d="M29 11l8 8"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Logo &amp; Brand Kit</h3>
+          <p>A complete visual identity for a new or rebranding business — logo, colors and typography that work everywhere.</p>
+          <ul>
+            <li>Primary logo + variations</li>
+            <li>Brand color palette &amp; fonts</li>
+            <li>Social profile &amp; cover set</li>
+            <li>Source + export files</li>
+          </ul>
+          <div class="product-foot">
+            <div class="price">Custom quote<small>based on scope</small></div>
+            <a class="btn order-btn" href="#contact">Order / Contact</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product reveal" style="--a:#06b6d4;--b:#3b82f6">
+        <div class="product-visual">
+          <span class="product-badge">App</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 38h6"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Android App Package</h3>
+          <p>From idea to Google Play: app design, development, store listing and launch support in one package.</p>
+          <ul>
+            <li>App UI design &amp; build</li>
+            <li>Play Store icon &amp; screenshots</li>
+            <li>Listing text &amp; publishing</li>
+            <li>Post-launch update support</li>
+          </ul>
+          <div class="product-foot">
+            <div class="price">Custom quote<small>based on features</small></div>
+            <a class="btn order-btn" href="#contact">Order / Contact</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product reveal" style="--a:#8b5cf6;--b:#6366f1">
+        <div class="product-visual">
+          <span class="product-badge">WordPress</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M10 16l5 17 4.5-13L24 33l4.5-13L33 33l5-17"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>WordPress Theme Customization</h3>
+          <p>Your theme, fully customized with custom code — or a complete business website built around your brand.</p>
+          <ul>
+            <li>Custom-coded layouts &amp; sections</li>
+            <li>Header, footer &amp; template editing</li>
+            <li>Fully responsive design</li>
+            <li>Content setup &amp; handover guide</li>
+          </ul>
+          <div class="product-foot">
+            <div class="price">Custom quote<small>based on pages</small></div>
+            <a class="btn order-btn" href="#contact">Order / Contact</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product reveal" style="--a:#2563eb;--b:#06b6d4">
+        <div class="product-visual">
+          <span class="product-badge">Ads Plan</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.5" fill="#fff" stroke="none"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Facebook Ads Plan</h3>
+          <p>A ready-to-launch advertising plan: audience, budget, copy angles and creative direction, researched for your market.</p>
+          <ul>
+            <li>Audience &amp; competitor research</li>
+            <li>Budget allocation strategy</li>
+            <li>Ad copy &amp; creative brief</li>
+            <li>Retargeting plan included</li>
+          </ul>
+          <div class="product-foot">
+            <div class="price">Custom quote<small>based on market</small></div>
+            <a class="btn order-btn" href="#contact">Order / Contact</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product reveal" style="--a:#10b981;--b:#84cc16">
+        <div class="product-visual">
+          <span class="product-badge">Campaign</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V22M19 40V12M30 40V26M41 40V8"/><path d="M5 40h38"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Ads Campaign Plan</h3>
+          <p>The full campaign blueprint — funnel structure, testing matrix, launch calendar and scaling rules.</p>
+          <ul>
+            <li>Complete funnel structure</li>
+            <li>A/B testing matrix</li>
+            <li>Launch &amp; optimization schedule</li>
+            <li>Scaling playbook for winners</li>
+          </ul>
+          <div class="product-foot">
+            <div class="price">Custom quote<small>based on funnel</small></div>
+            <a class="btn order-btn" href="#contact">Order / Contact</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product reveal" style="--a:#f59e0b;--b:#ef4444">
+        <div class="product-visual">
+          <span class="product-badge">Stock Media</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="13" width="36" height="26" rx="3"/><circle cx="24" cy="26" r="7"/><path d="M17 13l3-5h8l3 5"/></svg>
+        </div>
+        <div class="product-body">
+          <h3>Stock Photo / Video Licensing</h3>
+          <p>Premium business and corporate photos and videos by LuxeFrame Stock Photography, licensed through Adobe Stock.</p>
+          <ul>
+            <li>Business &amp; corporate imagery</li>
+            <li>Clean, minimal, luxury style</li>
+            <li>Commercial license via Adobe Stock</li>
+            <li>Custom content on request</li>
+          </ul>
+          <div class="product-foot">
+            <div class="price">Via Adobe Stock<small>or ask for custom</small></div>
+            <a class="btn order-btn" href="#contact">Order / Contact</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="shop-note"><b>How ordering works:</b> choose a package, send me a message with a few lines about your business and goal, and I'll reply with a clear scope and custom quote. Combined packages — for example brand kit + website + ads campaign — are welcome and usually the smartest way to launch.</p>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="wrap">
+    <span class="kicker">About</span>
+    <h2 class="sec-title">Meet <span class="grad-text">Shakil Ahmed</span></h2>
+    <p class="sec-sub">The person behind Shakil B2B — one accountable partner for your design, development, advertising and visual content.</p>
+    <div class="about-grid">
+      <div>
+        <p>I'm <b>Shakil Ahmed</b>, a digital creator working across six connected crafts: graphics design, Android app development, WordPress design with custom code, Facebook Ads planning, campaign planning, and stock photo &amp; video publishing on Adobe Stock through <b>LuxeFrame Stock Photography</b>.</p>
+        <p>I built <b>Shakil B2B</b> because businesses kept facing the same problem — a designer who doesn't understand ads, an ads person who can't fix the landing page, a developer who ignores the brand. When one person owns the whole chain, <b>nothing gets lost between handoffs</b>: the logo matches the website, the website matches the ad, and the ad visuals match the product.</p>
+        <p>My working style is simple: understand the business goal first, plan before spending, communicate clearly, and deliver work that is <b>clean, premium and ready to use</b>. Every project carries my name — so every project has to earn it.</p>
+      </div>
+      <div class="about-card">
+        <h3>Studio Profile</h3>
+        <dl>
+          <div class="row"><dt>Studio</dt><dd>Shakil B2B</dd></div>
+          <div class="row"><dt>Founder</dt><dd>Shakil Ahmed</dd></div>
+          <div class="row"><dt>Domain</dt><dd>xshakilv.github.io</dd></div>
+          <div class="row"><dt>Stock Brand</dt><dd>LuxeFrame Stock Photography</dd></div>
+          <div class="row"><dt>Play Developer</dt><dd>Shakil_Ahmed</dd></div>
+          <div class="row"><dt>Services</dt><dd>Design · Apps · WordPress · Ads · Stock</dd></div>
+          <div class="row"><dt>Clients</dt><dd>Businesses &amp; brands (B2B)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POLICY ================= -->
+<section id="policy">
+  <div class="wrap">
+    <div class="policy reveal">
+      <h2>Content Rights &amp; Usage Policy</h2>
+      <p class="updated">© Shakil Ahmed · Shakil B2B · All rights reserved</p>
+      <div class="policy-grid">
+        <div>
+          <h3><span class="pn">1</span>Ownership</h3>
+          <p>All photos, videos, designs, graphics, code and written content created by <b>Shakil Ahmed</b> — including work published under <b>Shakil B2B</b> and <b>LuxeFrame Stock Photography</b> — are my original work and remain my intellectual property unless a written agreement says otherwise.</p>
+        </div>
+        <div>
+          <h3><span class="pn">2</span>Stock Content Licensing</h3>
+          <p>My stock photos and videos are licensed <b>only through Adobe Stock</b> (and any other platform where I officially publish). Use of that content is governed by the licence you purchase there. Downloading, copying or reusing preview images from this site or elsewhere is not permitted.</p>
+        </div>
+        <div>
+          <h3><span class="pn">3</span>What Is Not Allowed</h3>
+          <p>Without my prior written permission, you may not <b>copy, republish, redistribute, resell, sublicense or claim ownership</b> of my content, remove watermarks or credits, or present my work as your own — in whole or in part, commercially or otherwise.</p>
+        </div>
+        <div>
+          <h3><span class="pn">4</span>Client Work</h3>
+          <p>For commissioned design, website, app or advertising work, the rights transferred to the client are those agreed in writing for that project. Drafts, concepts and unused versions remain my property. I may showcase finished work in my portfolio unless we agree otherwise.</p>
+        </div>
+        <div>
+          <h3><span class="pn">5</span>Names &amp; Trademarks</h3>
+          <p>“Shakil Ahmed”, “Shakil B2B”, “LuxeFrame Stock Photography” and “Bitcoin Give Way” identify my work and brands. Platform names such as Adobe Stock, Google Play, WordPress and Facebook belong to their respective owners and are mentioned only to describe where I publish and work.</p>
+        </div>
+        <div>
+          <h3><span class="pn">6</span>Permission &amp; Takedown</h3>
+          <p>To request permission to use any of my content, or to report unauthorized use of it, contact me at <b>shakilahmedpq@gmail.com</b>. Unauthorized use may be reported to the hosting platform and pursued under applicable copyright law.</p>
+        </div>
+        <div class="full">
+          <p>By viewing this site you agree to respect these rights. This policy may be updated as my work grows; the version published here is the current one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <span class="kicker">Contact</span>
+    <h2 class="sec-title">Let's build <span class="grad-text">something great</span></h2>
+    <p class="sec-sub">Ordering a package, asking for a quote, or discussing a full project — write to me directly and tell me about your business and your goal.</p>
+    <div class="contact-card reveal">
+      <div>
+        <h3>Shakil Ahmed · Shakil B2B</h3>
+        <p>Graphics design, app development, WordPress customization, Facebook Ads &amp; campaign planning, and stock media licensing — one email reaches all of it.</p>
+        <div class="mail-row">
+          <span class="mail" id="mail">shakilahmedpq@gmail.com</span>
+          <button class="copy-btn" id="copyMail" type="button">Copy Email</button>
+        </div>
+      </div>
+      <a class="btn btn-shop" href="#shop">Browse the Shop</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#home" aria-label="Shakil B2B — back to top">
+          <span class="logo-mark" aria-hidden="true">SB</span>
+          <span>
+            <span class="logo-name">Shakil <span>B2B</span></span>
+            <span class="logo-sub">xshakilv.github.io</span>
+          </span>
+        </a>
+        <p>A B2B digital services studio by Shakil Ahmed — graphics design, app development, WordPress custom code, Facebook advertising and premium stock media.</p>
+      </div>
+      <nav aria-label="Footer menu">
+        <b>Menu</b>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#policy">Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <nav aria-label="Footer services">
+        <b>Services</b>
+        <a href="#graphics-design">Graphics Design</a>
+        <a href="#app-development">App Development</a>
+        <a href="#wordpress-design">WordPress Design</a>
+        <a href="#facebook-ads-planning">Facebook Ads Planning</a>
+        <a href="#facebook-campaign-planning">Campaign Planning</a>
+        <a href="#stock-publishing">Stock Photo &amp; Video</a>
+      </nav>
+    </div>
+    <div class="copyright">
+      <span>© Shakil Ahmed · Shakil B2B. All rights reserved.</span>
+      <span>Content on this site may not be copied or reused without written permission.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* mobile menu */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  function closeMenu(){
+    nav.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+  }
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  nav.addEventListener('click', function(e){
+    if (e.target.closest('a')) closeMenu();
+  });
+  document.addEventListener('click', function(e){
+    if (nav.classList.contains('open') && !e.target.closest('.site-header')) closeMenu();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  /* copy email */
+  var copyBtn = document.getElementById('copyMail');
+  copyBtn.addEventListener('click', function(){
+    var email = document.getElementById('mail').textContent.trim();
+    function done(){ copyBtn.textContent = 'Copied ✓';
+      setTimeout(function(){ copyBtn.textContent = 'Copy Email'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* scroll reveal */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
