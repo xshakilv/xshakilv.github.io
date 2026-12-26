@@ -31,7 +31,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Great+Vibes&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f9fd;--surface:#fff;--soft:#eef3fb;--ink:#0d1b33;--muted:#5a6a86;--line:#dfe7f3;--blue:#2563eb;--cyan:#0891b2;--violet:#7c3aed;--radius:22px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -43,11 +43,10 @@ h1,h2,h3,h4{font-family:"Sora",sans-serif;line-height:1.16;margin:0}
 /* header */
 .site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .header-in{display:flex;align-items:center;gap:16px;padding:11px 0}
-.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
-.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;color:#fff;font-family:"Sora",sans-serif;font-weight:800;font-size:16px}
-.logo-name{font-family:"Sora",sans-serif;font-weight:800;font-size:19px;line-height:1.1}
-.logo-name span{color:var(--blue)}
-.logo-sub{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.logo{display:inline-flex;align-items:center;text-decoration:none;color:#101828;flex:none;padding:7px 2px 9px}
+.logo-word{position:relative;font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:800;font-size:27px;line-height:1;letter-spacing:-.01em;color:#101828;white-space:nowrap}
+.logo-swoosh{position:absolute;left:-5px;top:-10px;width:calc(100% + 10px);height:calc(100% + 20px);overflow:visible;pointer-events:none}
+.footer-brand .logo-word{font-size:31px}
 .main-nav{display:flex;gap:2px;margin-left:auto;align-items:center}
 .main-nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 13px;border-radius:999px}
 .main-nav a:hover{color:var(--blue);background:var(--soft)}
@@ -250,7 +249,7 @@ footer nav a:hover{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.page-card{transition:none}.heart-burst{display:none}}
 @media(max-width:1020px){.svc-grid,.shop-grid,.article-grid{grid-template-columns:repeat(2,1fr)}.banner-grid{grid-template-columns:1fr}.banner-copy{padding:42px 38px 10px}.banner-photo{min-height:0}.banner-photo img{aspect-ratio:16/11;object-position:50% 20%}.about-grid{grid-template-columns:1fr}.profile-card{position:static;max-width:620px}}
 @media(max-width:860px){.burger{display:flex}.main-nav{display:none;position:absolute;left:14px;right:14px;top:calc(100% + 8px);flex-direction:column;align-items:stretch;padding:12px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px rgba(13,27,51,.16)}.main-nav.open{display:flex}.main-nav a{padding:12px 15px;font-size:15.5px}.main-nav a.cta{margin:5px 0 0;text-align:center}.skill-cols,.wide-banner{grid-template-columns:1fr}.wide-banner .photo{order:1;min-height:0}.wide-banner .photo img{aspect-ratio:16/8}.wide-banner .copy{order:2;padding:32px 26px}}
-@media(max-width:640px){.wrap{padding:0 16px}section{padding-top:56px}.svc-grid,.shop-grid,.article-grid,.offers,.policy-grid,.values{grid-template-columns:1fr}.banner{border-radius:24px}.banner-copy{padding:34px 24px 6px}.actions .btn{flex:1 1 100%}.skill,.policy,.contact-card{padding:30px 22px}.logo-sub{display:none}.domain-bar{padding:14px 18px}}
+@media(max-width:640px){.wrap{padding:0 16px}section{padding-top:56px}.svc-grid,.shop-grid,.article-grid,.offers,.policy-grid,.values{grid-template-columns:1fr}.banner{border-radius:24px}.banner-copy{padding:34px 24px 6px}.actions .btn{flex:1 1 100%}.skill,.policy,.contact-card{padding:30px 22px}.logo-word{font-size:24px}.domain-bar{padding:14px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.svc-card{transition:none}}
 </style>
 </head>
@@ -258,8 +257,7 @@ footer nav a:hover{color:var(--blue)}
 <header class="site-header">
   <div class="wrap header-in">
     <a class="logo" href="#/home" aria-label="Shakil Ahmed xshakilv — home">
-      <span class="logo-mark" aria-hidden="true">SA</span>
-      <span><span class="logo-name">Shakil <span>Ahmed</span></span><span class="logo-sub">xshakilv.github.io</span></span>
+      <span class="logo-word" aria-hidden="true">Shakil Ahmed<svg class="logo-swoosh" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"><path d="M3 39 C 40 43, 78 36, 104 18 C 122 6, 142 2, 164 6 C 190 11, 214 16, 237 15" fill="none" stroke="#45b7d8" stroke-width="3.2" stroke-linecap="round"/></svg></span>
     </a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="Main menu">
@@ -702,8 +700,7 @@ footer nav a:hover{color:var(--blue)}
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="logo" href="#/home" aria-label="Shakil Ahmed xshakilv — back to top">
-          <span class="logo-mark" aria-hidden="true">SA</span>
-          <span><span class="logo-name">Shakil <span>Ahmed</span></span><span class="logo-sub">xshakilv.github.io</span></span>
+          <span class="logo-word" aria-hidden="true">Shakil Ahmed<svg class="logo-swoosh" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"><path d="M3 39 C 40 43, 78 36, 104 18 C 122 6, 142 2, 164 6 C 190 11, 214 16, 237 15" fill="none" stroke="#45b7d8" stroke-width="3.2" stroke-linecap="round"/></svg></span>
         </a>
         <p><b>Shakil Ahmed (xshakilv)</b> — graphics designer, app developer, WordPress designer, Facebook Ads &amp; campaign planner, and Adobe Stock photo &amp; video publisher at xshakilv.github.io.</p>
       </div>
